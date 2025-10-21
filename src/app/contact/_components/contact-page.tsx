@@ -3,6 +3,7 @@ import AnimatedButton from "@/components/ui/animatedButton";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import SocialTooltip from "../../../../components/tooltip";
+import JamSection from "@/app/jams/_components/jam-section";
 const ContactPage = () => {
   const router = useRouter();
   return (
@@ -53,7 +54,7 @@ const ContactPage = () => {
           </div>
 
           {/* Contact Image Section */}
-          <div className="max-w-3xl mx-auto mt-8 md:mt-12 relative px-4 sm:px-0">
+          {/* <div className="max-w-3xl mx-auto mt-8 md:mt-12 relative px-4 sm:px-0">
             <div className="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden shadow-2xl">
               <Image
                 src="/contact.avif"
@@ -65,8 +66,8 @@ const ContactPage = () => {
                 quality={85}
               />
             </div>
-          </div>
-
+          </div> */}
+          <JamSection />
           
 
           <div className="max-w-7xl mx-auto mt-8 md:mt-12">
