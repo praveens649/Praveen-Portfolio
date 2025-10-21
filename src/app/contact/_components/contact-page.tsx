@@ -16,7 +16,7 @@ const ContactPage = () => {
               <br className="hidden sm:block" />
               <span className="block mt-2 sm:mt-0 sm:inline sm:ml-0">ME</span>
             </h1>
-            <p className="text-base sm:text-lg md:text-xl text-gray-400 max-w-3xl leading-relaxed">
+            <p className="font-mono italic text-base sm:text-lg md:text-xl text-red-500 max-w-3xl leading-relaxed">
               I&apos;m always open to discussing new projects, creative ideas,
               or opportunities to be part of your visions. Feel free to reach
               out!
@@ -30,15 +30,15 @@ const ContactPage = () => {
               download="Praveen_Resume.pdf"
               className="group relative inline-flex items-center justify-center px-8 py-4 font-mono text-base sm:text-lg
                 overflow-hidden rounded-full border-2 border-white/20 bg-black 
-                transition-all duration-300 hover:border-cyan-400/50 hover:bg-cyan-950/20
+                transition-all duration-300 hover:border-red-500/50 hover:bg-red-950/20
                 hover:shadow-[0_0_30px_rgba(6,182,212,0.25)]"
             >
-              <span className="relative z-10 text-white/90 group-hover:text-cyan-300 transition-colors duration-300">
+              <span className="font-mono italic relative z-10 text-white/90 group-hover:text-red-500 transition-colors duration-300">
                 Download Resume
               </span>
               <svg
                 className="absolute right-3 w-5 h-5 transform translate-x-8 opacity-0 transition-all duration-300 
-                  group-hover:translate-x-0 group-hover:opacity-100 text-cyan-400"
+                  group-hover:translate-x-0 group-hover:opacity-100 text-red-500"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -53,20 +53,7 @@ const ContactPage = () => {
             </a>
           </div>
 
-          {/* Contact Image Section */}
-          {/* <div className="max-w-3xl mx-auto mt-8 md:mt-12 relative px-4 sm:px-0">
-            <div className="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden shadow-2xl">
-              <Image
-                src="/contact.avif"
-                alt="Contact Visual"
-                width={600}
-                height={450}
-                className="object-cover w-full h-full transition-transform duration-700 hover:scale-105"
-                priority
-                quality={85}
-              />
-            </div>
-          </div> */}
+          
           <JamSection />
           
 

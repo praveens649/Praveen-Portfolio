@@ -1,6 +1,6 @@
 "use client"
 import { useState, useEffect } from "react"
-import YouTube from "react-youtube"
+import YouTube, { YouTubePlayer } from "react-youtube"
 import { SkipBack, Play, Pause, SkipForward, ExternalLink } from "lucide-react"
 import { Skeleton } from "@/components/ui/skeleton"
 
@@ -46,6 +46,9 @@ export default function JamSection() {
   const onReady = (event: any) => {
     setPlayer(event.target)
     setDuration(event.target.getDuration())
+    if (isPlaying) {
+      event.target.playVideo()
+    }
   }
 
   const onStateChange = (event: any) => {
@@ -96,7 +99,28 @@ export default function JamSection() {
       <div className="max-w-7xl mx-auto">
         <div className="mb-12">
           <h1 className="text-5xl font-bold text-white mb-4">My Jams</h1>
+          <p className="text-lg text-red-500 mb-4 font-mono italic">Every track hits harder than a merge conflict.</p>
           <div className="h-px bg-gray-800 w-full" />
+          <div>
+            <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
+              <YouTube
+                videoId={currentJam?.id || ""}
+                opts={{
+                  width: "100%",
+                  height: "100%",
+                  playerVars: {
+                    autoplay: 0,
+                    controls: 0,
+                    modestbranding: 1,
+                    rel: 0,
+                  },
+                }}
+                style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+                onReady={onReady}
+                onStateChange={onStateChange}
+              />
+            </div>
+          </div>
         </div>
 
         {isLoading ? (
@@ -164,8 +188,8 @@ export default function JamSection() {
                   </div>
 
                   <div className="mb-8">
-                    <h2 className="text-2xl font-bold text-white mb-2">{currentJam.title}</h2>
-                    <p className="text-gray-400">{currentJam.artist || "Unknown Artist"}</p>
+                    <h2 className="text-2xl font-bold text-red-500 font-mono italic mb-2">{currentJam.title}</h2>
+                    <p className="text-red-500 font-mono italic">{currentJam.artist || "Unknown Artist"}</p>
                   </div>
 
                   <div className="mb-6">
@@ -175,7 +199,7 @@ export default function JamSection() {
                         style={{ width: `${duration ? (currentTime / duration) * 100 : 0}%` }}
                       />
                     </div>
-                    <div className="flex justify-between text-xs text-gray-500">
+                    <div className="flex justify-between text-xs text-red-500">
                       <span>{formatTime(currentTime)}</span>
                       <span>-{formatTime(duration - currentTime)}</span>
                     </div>
@@ -196,22 +220,6 @@ export default function JamSection() {
                       <SkipForward className="w-8 h-8 fill-current" />
                     </button>
                   </div>
-
-                  <div className="hidden">
-                    <YouTube
-                      videoId={currentId || ""}
-                      opts={{
-                        playerVars: {
-                          autoplay: isPlaying ? 1 : 0,
-                          controls: 0,
-                          modestbranding: 1,
-                          rel: 0,
-                        },
-                      }}
-                      onReady={onReady}
-                      onStateChange={onStateChange}
-                    />
-                  </div>
                 </div>
               )}
             </div>
@@ -220,7 +228,7 @@ export default function JamSection() {
             {jams.length > 0 && (
               <div className="flex-1">
                 <div className="mb-6">
-                  <h3 className="text-lg font-semibold text-white">Top Lists</h3>
+                  <h3 className="text-lg font-semibold text-red-500 font-mono italic">Top Lists</h3>
                 </div>
 
                 <div className="space-y-2 max-h-96 overflow-y-auto pr-2 relative">
@@ -244,11 +252,11 @@ export default function JamSection() {
                       />
 
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-white truncate">{jam.title}</p>
-                        <p className="text-xs text-gray-500 truncate">{jam.artist || "Unknown Artist"}</p>
+                        <p className="text-sm font-medium text-red-500 font-mono italic truncate">{jam.title}</p>
+                        <p className="text-xs text-red-500 font-mono italic truncate">{jam.artist || "Unknown Artist"}</p>
                       </div>
 
-                      <span className="text-sm text-gray-600 flex-shrink-0">{index + 1}</span>
+                      <span className="text-sm text-red-500 font-mono italic flex-shrink-0">{index + 1}</span>
                     </div>
                   ))}
                   
@@ -262,7 +270,7 @@ export default function JamSection() {
                         href="https://www.youtube.com/playlist?list=PL6t04YmPxk0YGeXWGr0x_uJaG5FmnnjMr" 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="text-red-500 hover:text-red-400 transition-colors underline-none"
+                        className="font-mono italic text-red-500 hover:text-red-400 transition-colors underline-none"
                       >
                         View my playlist for more jams
                       </a>
